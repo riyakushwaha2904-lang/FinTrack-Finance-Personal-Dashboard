@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | Finance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Fin<span class="logo-highlight">Track</span></span>
+            </div>
+
+            <p class="menu-label">MENU</p>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#transactions" class="nav-link">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transactions</span>
+                </a>
+
+                <a href="#budgets" class="nav-link">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Budgets</span>
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <div class="profile">
+                    <div class="profile-avatar">RK</div>
+                    <div class="profile-info">
+                        <h4>Riya Kushwaha</h4>
+                        <p>Personal Account</p>
+                    </div>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <button class="icon-button" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="top-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="currentMonth">November 2026</span>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- ADD TRANSACTION FORM -->
+            <section class="add-transaction-section">
+                <div class="section-header">
+                    <h2>Add New Transaction</h2>
+                    <p>Record your income or expenses</p>
+                </div>
+
+                <form id="transactionForm" class="transaction-form">
+
+                    <div class="form-group">
+                        <label for="transactionTitle">Transaction Name</label>
+                        <input
+                            type="text"
+                            id="transactionTitle"
+                            placeholder="e.g. Grocery Shopping"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionType">Transaction Type</label>
+                        <select id="transactionType" required>
+                            <option value="">Select type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionCategory">Category</label>
+                        <select id="transactionCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionAmount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="transactionAmount"
+                            placeholder="Enter amount"
+                            min="1"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionDate">Date</label>
+                        <input type="date" id="transactionDate" required>
+                    </div>
+
+                    <button type="submit" class="add-transaction-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Transaction
+                    </button>
+
+                </form>
+            </section>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-grid" id="analytics">
+
+                <div class="summary-card balance-card">
+                    <div class="card-top">
+                        <span>Total Balance</span>
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h2 id="totalBalance">₹48,560.00</h2>
+                    <p class="card-note positive">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Current balance
+                    </p>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Income</span>
+                        <i class="fa-solid fa-arrow-down income-icon"></i>
+                    </div>
+                    <h2 id="totalIncome">₹65,000.00</h2>
+                    <p class="card-note positive">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Total money received
+                    </p>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Expenses</span>
+                        <i class="fa-solid fa-arrow-up expense-icon"></i>
+                    </div>
+                    <h2 id="totalExpenses">₹16,440.00</h2>
+                    <p class="card-note negative">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        Total money spent
+                    </p>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Savings</span>
+                        <i class="fa-solid fa-piggy-bank savings-icon"></i>
+                    </div>
+                    <h2 id="totalSavings">₹12,250.00</h2>
+                    <p class="card-note positive">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Savings overview
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- CHART AND BUDGET -->
+            <section class="middle-grid">
+
+               
+<!-- CHART PANEL -->
+<div class="panel spending-panel" id="incomeExpensePanel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Income vs Expenses</h3>
+            <p>Financial activity overview</p>
+        </div>
+
+        <select class="period-select" id="chartPeriod">
+            <option value="week">This Week</option>
+            <option value="month" selected>This Month</option>
+            <option value="year">This Year</option>
+        </select>
+    </div>
+
+    <div class="chart-canvas-wrapper">
+        <canvas id="incomeExpenseChart"></canvas>
+    </div>
+
+</div>
+
+
+                
+<!-- BUDGET PANEL -->
+<div class="panel budget-panel" id="budgets">
+
+    <div class="panel-header">
+        <div>
+            <h3>Monthly Budget</h3>
+            <p>Your spending limits</p>
+        </div>
+        <button class="more-button" aria-label="Budget options">
+            <i class="fa-solid fa-ellipsis"></i>
+        </button>
+    </div>
+
+    <div class="budget-total">
+        <h2 id="budgetSpent">₹0</h2>
+        <p>of <span id="budgetLimit">₹25,000</span> spent</p>
+    </div>
+
+    <div class="budget-progress">
+        <div class="budget-progress-fill" id="budgetProgressFill"></div>
+    </div>
+
+    <p class="budget-remaining" id="budgetRemaining">
+        ₹25,000 remaining this month
+    </p>
+
+    <!-- Dynamic Category Budgets -->
+    <div id="budgetCategories"></div>
+
+</div>
+
+
+
+            <!-- RECENT TRANSACTIONS -->
+            <section class="panel transactions-panel" id="transactions">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Track your latest financial activities</p>
+                    </div>
+
+                    <button class="view-all-button">View All <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <div class="transaction-table-wrapper">
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionTableBody">
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <div class="transaction-icon food-bg">
+                                            <i class="fa-solid fa-utensils"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Grocery Shopping</strong>
+                                            <small>Weekly groceries</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Food</td>
+                                <td>Nov 28, 2026</td>
+                                <td class="amount expense-amount">-₹1,250</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <div class="transaction-icon income-bg">
+                                            <i class="fa-solid fa-wallet"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Salary</strong>
+                                            <small>Monthly salary</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Income</td>
+                                <td>Nov 27, 2026</td>
+                                <td class="amount income-amount">+₹25,000</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <div class="transaction-icon shopping-bg">
+                                            <i class="fa-solid fa-bag-shopping"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Clothing Store</strong>
+                                            <small>Shopping</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Shopping</td>
+                                <td>Nov 26, 2026</td>
+                                <td class="amount expense-amount">-₹2,800</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <div class="transaction-icon transport-bg">
+                                            <i class="fa-solid fa-car"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Cab Ride</strong>
+                                            <small>Office commute</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Transport</td>
+                                <td>Nov 25, 2026</td>
+                                <td class="amount expense-amount">-₹450</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <div class="transaction-icon bills-bg">
+                                            <i class="fa-solid fa-file-invoice"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Electricity Bill</strong>
+                                            <small>Monthly bill</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Bills</td>
+                                <td>Nov 24, 2026</td>
+                                <td class="amount expense-amount">-₹1,800</td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
